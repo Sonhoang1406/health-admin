@@ -1,0 +1,179 @@
+{
+  "baseUrl": "http://localhost:8080/api/v1/core",
+  "startedAt": "2026-03-25T16:57:15.905Z",
+  "passed": [
+    {
+      "name": "auth/login",
+      "userId": 3
+    },
+    {
+      "name": "auth/refresh-token"
+    },
+    {
+      "name": "users/email",
+      "role": "ADMIN",
+      "status": null
+    },
+    {
+      "name": "users/doctors",
+      "count": 36
+    },
+    {
+      "name": "users/patients",
+      "count": 11
+    },
+    {
+      "name": "appointments/all",
+      "count": 18
+    },
+    {
+      "name": "appointments/medication/all",
+      "count": 16
+    },
+    {
+      "name": "health-providers/all",
+      "count": 2
+    },
+    {
+      "name": "articles/get-all",
+      "count": 8
+    },
+    {
+      "name": "users/update-doctor",
+      "doctorId": 51
+    },
+    {
+      "name": "users/update-user",
+      "patientId": 52
+    },
+    {
+      "name": "appointments/create",
+      "appointmentId": 19
+    },
+    {
+      "name": "appointments/update",
+      "appointmentId": 19
+    },
+    {
+      "name": "articles/create",
+      "articleId": 11
+    },
+    {
+      "name": "articles/update",
+      "articleId": 11
+    },
+    {
+      "name": "appointments/medication/create",
+      "medicationId": 17
+    },
+    {
+      "name": "appointments/medication/{id}",
+      "medicationId": 17
+    },
+    {
+      "name": "appointments/medication/update",
+      "medicationId": 17
+    },
+    {
+      "name": "schedule/export/{doctorId}",
+      "status": 200,
+      "contentType": "application/octet-stream"
+    },
+    {
+      "name": "appointments/export/{id}",
+      "status": 200,
+      "contentType": "application/pdf"
+    },
+    {
+      "name": "cleanup/articles/delete",
+      "articleId": 11
+    },
+    {
+      "name": "cleanup/users/delete-doctor",
+      "doctorId": 51
+    },
+    {
+      "name": "cleanup/appointments/delete",
+      "appointmentId": 19
+    },
+    {
+      "name": "cleanup/users/delete-user",
+      "patientId": 52
+    }
+  ],
+  "failed": [],
+  "warnings": [
+    {
+      "name": "legacy/users/update-doctor camelCase",
+      "issue": "API trả 200 nhưng dữ liệu không được persist đúng khi frontend gửi camelCase",
+      "actual": {
+        "id": 49,
+        "first_name": null,
+        "last_name": null,
+        "date_of_birth": null,
+        "gender": null,
+        "avatar_url": null,
+        "account": {
+          "id": 49,
+          "email": "legacy.doctor.1774457836481@example.com",
+          "password": "$2a$10$tSXETJ7agGgP2df3ZFTBsuv40ZXFS0oPvKPdfzKZFoziBdWOPfxL6",
+          "role": "DOCTOR",
+          "phone": "0900999991",
+          "status": "INACTIVE"
+        },
+        "addresses": [],
+        "doctor_profile": null
+      }
+    },
+    {
+      "name": "legacy/users/update-user camelCase",
+      "issue": "API trả 200 nhưng dữ liệu không được persist đúng khi frontend gửi camelCase",
+      "actual": {
+        "id": 50,
+        "first_name": null,
+        "last_name": null,
+        "date_of_birth": null,
+        "gender": "FEMALE",
+        "avatar_url": null,
+        "account": {
+          "id": 50,
+          "email": "legacy.patient.1774457836481@example.com",
+          "password": "$2a$10$CI8kTaFLoRf1GJS7a3YdH.0pWd.yjtHqFLEFx6qK5L9xXgJgfAZSW",
+          "role": "USER",
+          "phone": "0900999992",
+          "status": "INACTIVE"
+        },
+        "addresses": [],
+        "doctor_profile": null
+      }
+    },
+    {
+      "name": "legacy/users/update-doctor with addresses on new account",
+      "issue": "Backend trả lỗi khi gửi addresses cho doctor mới tạo",
+      "status": 500,
+      "details": {
+        "timestamp": "2026-03-25T16:57:20.559+00:00",
+        "message": "A collection with cascade=\"all-delete-orphan\" was no longer referenced by the owning entity instance: com.example.health_management.domain.entities.User.addresses",
+        "details": "org.springframework.orm.jpa.JpaSystemException: A collection with cascade=\"all-delete-orphan\" was no longer referenced by the owning entity instance: com.example.health_management.domain.entities.User.addresses",
+        "status": "INTERNAL_SERVER_ERROR"
+      }
+    },
+    {
+      "name": "legacy/appointments/create camelCase",
+      "issue": "Backend không nhận payload camelCase và doctor user id như frontend cũ đang gửi",
+      "status": 409,
+      "details": {
+        "timestamp": "2026-03-25T16:57:20.569+00:00",
+        "message": "409 CONFLICT \"Error creating appointment record: The given id must not be null\"",
+        "details": "com.example.health_management.common.shared.exceptions.ConflictException: 409 CONFLICT \"Error creating appointment record: The given id must not be null\"",
+        "status": "CONFLICT"
+      }
+    },
+    {
+      "name": "appointments/medication/delete",
+      "medicationId": 17,
+      "issue": "Backend does not expose a delete API for medication, so the live test cannot clean up this created record"
+    }
+  ],
+  "finishedAt": "2026-03-25T16:57:24.435Z"
+}

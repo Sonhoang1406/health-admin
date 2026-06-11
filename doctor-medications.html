@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>Doctor Medications - Health Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/fonts/fontawesome-all.min.css">
+  <link rel="stylesheet" href="assets/css/management.css">
+</head>
+
+<body class="management-page">
+  <div class="management-shell">
+    <aside class="management-sidebar doctor-sidebar">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-mark"><i class="fas fa-stethoscope"></i></div>
+        <div>
+          <div class="brand-title">HealthHub Doctor</div>
+          <div class="brand-subtitle">Clinical workspace</div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <span class="sidebar-caption">Work</span>
+        <a class="sidebar-link" href="doctor-workspace.html"><span><i class="fas fa-calendar-check"></i>Appointments</span></a>
+        <a class="sidebar-link" href="doctor-schedule.html"><span><i class="fas fa-clock"></i>Schedule</span></a>
+        <a class="sidebar-link active" href="doctor-medications.html"><span><i class="fas fa-capsules"></i>Medications</span></a>
+      </div>
+
+      <div class="sidebar-block">
+        <span class="sidebar-caption">AI</span>
+        <a class="sidebar-link" href="medical-chatbot.html"><span><i class="fas fa-comment-medical"></i>Medical Chatbot</span></a>
+        <a class="sidebar-link" href="doctor-prescription-ai.html"><span><i class="fas fa-robot"></i>Prescription AI</span></a>
+        <a class="sidebar-link" href="doctor-xray.html"><span><i class="fas fa-x-ray"></i>X-ray</span></a>
+      </div>
+
+      <div class="sidebar-block">
+        <span class="sidebar-caption">Other</span>
+        <a class="sidebar-link" href="login.html" data-logout><span><i class="fas fa-sign-out-alt"></i>Log out</span></a>
+      </div>
+
+      <div class="sidebar-summary">
+        <strong id="doctorSidebarName">Doctor</strong>
+        <div class="helper-text" id="doctorSidebarStatus">Loading medication catalog.</div>
+      </div>
+    </aside>
+
+    <main class="management-main doctor-main">
+      <section class="top-strip">
+        <div class="top-strip-copy">
+          <span class="section-eyebrow">Doctor</span>
+          <h1 class="page-title">Medication catalog</h1>
+          <p class="page-copy mb-0">Review and maintain the shared medication list used in prescriptions.</p>
+        </div>
+      </section>
+
+      <div class="alert-stack" id="alertStack"></div>
+
+      <section class="workspace-shell doctor-single-column">
+        <article class="table-card doctor-table-card">
+          <div class="table-topbar">
+            <div>
+              <h2 class="table-title mb-1">Medications</h2>
+              <p class="table-meta mb-0" id="medicationTableMeta">Loading data.</p>
+            </div>
+            <div class="table-top-actions">
+              <button class="btn btn-hm-primary btn-sm" id="medicationCreateBtn" type="button">
+                <i class="fas fa-plus"></i><span>Create medication</span>
+              </button>
+              <div class="dropdown">
+                <button class="btn btn-hm-ghost btn-sm dropdown-toggle" id="medicationExportBtn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="fas fa-file-export"></i><span>Export data</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="medicationExportBtn">
+                  <li><button class="dropdown-item" id="medicationExportCsvBtn" type="button">Export CSV</button></li>
+                  <li><button class="dropdown-item" id="medicationExportXlsxBtn" type="button">Export Excel (.xlsx)</button></li>
+                </ul>
+              </div>
+              <button class="btn btn-hm-ghost btn-sm" id="medicationReloadBtn" type="button">
+                <i class="fas fa-rotate-right"></i><span>Refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-toolbar doctor-toolbar">
+            <div class="toolbar-search">
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                <input class="form-control" id="medicationSearch" type="search" placeholder="Search medication name, description, status">
+              </div>
+            </div>
+            <div class="toolbar-filter">
+              <select class="form-select" id="medicationStatusFilter">
+                <option value="ALL">All statuses</option>
+                <option value="AVAILABLE">Available</option>
+                <option value="EXPIRING_SOON">Expiring soon</option>
+                <option value="EXPIRED">Expired</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-shell">
+            <table class="modern-table">
+              <thead>
+                <tr>
+                  <th>Medication</th>
+                  <th>Description</th>
+                  <th>Mfg date</th>
+                  <th>Expiry date</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="medicationTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal fade" id="medicationDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h5 class="modal-title">Medication details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="medicationDetailBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="medicationFormModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h5 class="modal-title" id="medicationFormLabel">Create medication</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form id="medicationForm" class="modal-form-shell">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label">Medication template</label>
+                <select class="form-select" name="medicationTemplate">
+                  <option value="">Create a generated medication draft</option>
+                </select>
+              </div>
+              <div class="modal-form-grid two-col">
+                <div>
+                  <label class="form-label">Medication name</label>
+                  <input class="form-control" type="text" name="name" readonly required>
+                </div>
+                <div>
+                  <label class="form-label">Image URL</label>
+                  <input class="form-control" type="url" name="imageUrl" readonly>
+                </div>
+                <div>
+                  <label class="form-label">Manufacturing date</label>
+                  <input class="form-control" type="date" name="mfgDate">
+                </div>
+                <div>
+                  <label class="form-label">Expiry date</label>
+                  <input class="form-control" type="date" name="expDate">
+                </div>
+              </div>
+              <div class="mt-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" rows="6" name="description" readonly></textarea>
+              </div>
+            </div>
+          </form>
+          <div class="modal-footer">
+            <button class="btn btn-hm-ghost" type="button" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-hm-primary" id="medicationSubmitBtn" type="submit" form="medicationForm">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script type="module" src="assets/js/doctor-medications.js"></script>
+  <script type="module" src="assets/js/chatbot-widget.js"></script>
+</body>
+
+</html>

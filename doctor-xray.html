@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>X-ray - Health Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/fonts/fontawesome-all.min.css">
+  <link rel="stylesheet" href="assets/css/management.css">
+</head>
+
+<body class="management-page">
+  <div class="management-shell">
+    <aside class="management-sidebar" id="aiWorkspaceSidebar"></aside>
+
+    <main class="management-main doctor-main ai-workspace-main">
+      <section class="ai-workspace-shell">
+        <header class="ai-workspace-header">
+          <div class="ai-workspace-copy">
+            <span class="section-eyebrow">AI Workspace</span>
+            <h1 class="page-title mb-1">X-ray</h1>
+            <p class="page-copy mb-0">Upload one image, inspect the preview, and review the generated analysis in a full-screen workspace.</p>
+          </div>
+          <div class="ai-workspace-meta">
+            <div class="ai-meta-chip">
+              <span>Analysis mode</span>
+              <strong>Image interpretation</strong>
+            </div>
+            <div class="ai-meta-chip">
+              <span>Selected file</span>
+              <strong id="xraySelectedFile">No image selected</strong>
+            </div>
+          </div>
+        </header>
+
+        <div class="alert-stack" id="alertStack"></div>
+
+        <section class="ai-workspace-grid">
+          <article class="ai-panel ai-input-panel">
+            <div class="ai-panel-head">
+              <div>
+                <h2 class="table-title mb-1">Image upload</h2>
+                <p class="table-meta mb-0">Choose an X-ray image file, confirm the preview, then send it for analysis.</p>
+              </div>
+            </div>
+            <form id="xrayAiForm" class="doctor-ai-form ai-studio-form">
+              <label class="ai-upload-dropzone" for="xrayImageInput">
+                <input class="ai-upload-input" id="xrayImageInput" type="file" accept="image/*">
+                <span class="ai-upload-icon"><i class="fas fa-cloud-arrow-up"></i></span>
+                <strong>Drop an image here or click to browse</strong>
+                <span class="ai-upload-copy">PNG, JPG, JPEG or other common image formats.</span>
+              </label>
+              <div class="ai-image-preview-shell">
+                <div class="ai-image-preview-empty" id="xrayPreviewEmpty">
+                  <i class="fas fa-image"></i>
+                  <span>Image preview will appear here</span>
+                </div>
+                <img class="ai-image-preview" id="xrayPreviewImage" alt="Selected X-ray preview" hidden>
+              </div>
+              <button class="btn btn-hm-primary ai-submit-btn" id="xrayAiSubmit" type="submit">Analyze image</button>
+            </form>
+          </article>
+
+          <article class="ai-panel ai-output-panel">
+            <div class="ai-panel-head">
+              <div>
+                <h2 class="table-title mb-1">Analysis result</h2>
+                <p class="table-meta mb-0">The generated explanation will appear here after the image has been processed.</p>
+              </div>
+            </div>
+            <div class="ai-result-stage">
+              <div class="ai-result-empty" id="xrayAiPlaceholder">
+                <div class="ai-result-empty-icon"><i class="fas fa-x-ray"></i></div>
+                <strong>No image analyzed yet</strong>
+                <p class="mb-0">Upload one X-ray image to start the review workflow.</p>
+              </div>
+              <div class="doctor-ai-result ai-result-list" id="xrayAiResult"></div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+  <script type="module" src="assets/js/doctor-xray.js"></script>
+  <script type="module" src="assets/js/chatbot-widget.js"></script>
+</body>
+
+</html>

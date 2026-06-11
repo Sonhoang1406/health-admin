@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>Operations Center - Health Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/fonts/fontawesome-all.min.css">
+  <link rel="stylesheet" href="assets/css/management.css">
+</head>
+
+<body class="management-page">
+  <div class="management-shell">
+    <aside class="management-sidebar">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-mark">
+          <i class="fas fa-heartbeat"></i>
+        </div>
+        <div>
+          <div class="brand-title">HealthHub Admin</div>
+          <div class="brand-subtitle">Care operations control center</div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <span class="sidebar-caption">Overview</span>
+        <a class="sidebar-link" href="dashboard.html">
+          <span><i class="fas fa-chart-line"></i>Dashboard</span>
+        </a>
+      </div>
+
+      <div class="sidebar-block">
+        <span class="sidebar-caption">Work areas</span>
+        <button class="sidebar-tab active" type="button" data-tab="doctors">
+          <span><i class="fas fa-user-md"></i>Doctors</span>
+          <span class="sidebar-badge">Profiles</span>
+        </button>
+        <button class="sidebar-tab" type="button" data-tab="patients">
+          <span><i class="fas fa-user-injured"></i>Patients</span>
+          <span class="sidebar-badge">Accounts</span>
+        </button>
+        <button class="sidebar-tab" type="button" data-tab="appointments">
+          <span><i class="fas fa-calendar-check"></i>Appointments</span>
+          <span class="sidebar-badge">Coordination</span>
+        </button>
+        <button class="sidebar-tab" type="button" data-tab="articles">
+          <span><i class="fas fa-newspaper"></i>Articles</span>
+          <span class="sidebar-badge">Content</span>
+        </button>
+      </div>
+
+      <div class="sidebar-block">
+        <span class="sidebar-caption">Quick access</span>
+        <a class="sidebar-link" href="login.html" data-logout>
+          <span><i class="fas fa-sign-out-alt"></i>Log out</span>
+        </a>
+      </div>
+
+      <div class="sidebar-summary">
+        <strong>Today's operations pulse</strong>
+        <div class="helper-text" id="sidebarStatus">Preparing overview data.</div>
+        <div class="sidebar-mini-metrics">
+          <div>
+            <span class="sidebar-mini-label">In focus</span>
+            <span class="sidebar-mini-value" id="sidebarFocusCount">0</span>
+          </div>
+          <div>
+            <span class="sidebar-mini-label">Last sync</span>
+            <span class="sidebar-mini-value" id="sidebarSyncTime">--:--</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="management-main">
+      <section class="top-strip">
+        <div class="top-strip-copy">
+          <span class="section-eyebrow">Workspace</span>
+          <h1 class="page-title" id="pageTitle">Care data coordination</h1>
+          <p class="page-copy mb-0" id="pageSubtitle">Monitor and act quickly.</p>
+        </div>
+      </section>
+
+      <div class="alert-stack" id="alertStack"></div>
+
+      <section class="workspace-shell">
+        <article class="table-card workspace-table-card">
+          <div class="table-topbar">
+            <div>
+              <h2 class="table-title mb-1" id="tableTitle">List</h2>
+              <p class="table-meta mb-0" id="tableMeta">...</p>
+            </div>
+            <div class="table-top-actions">
+              <button class="btn btn-hm-primary btn-sm" id="primaryActionBtn" type="button"></button>
+              <div class="dropdown">
+                <button class="btn btn-hm-ghost btn-sm dropdown-toggle" id="exportBtn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Export data">
+                  <i class="fas fa-file-export"></i><span>Export data</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="exportBtn">
+                  <li><button class="dropdown-item" id="exportCsvBtn" type="button">Export CSV</button></li>
+                  <li><button class="dropdown-item" id="exportXlsxBtn" type="button">Export Excel (.xlsx)</button></li>
+                </ul>
+              </div>
+              <button class="btn btn-hm-ghost btn-sm" id="reloadBtn" type="button" aria-label="Refresh data">
+                <i class="fas fa-rotate-right"></i><span>Refresh data</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-toolbar">
+            <div class="toolbar-search">
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                <input class="form-control" id="globalSearch" type="search" placeholder="Search...">
+              </div>
+            </div>
+            <div class="toolbar-filter">
+              <select class="form-select" id="secondaryFilter"></select>
+            </div>
+            <div class="compact-kpis" id="secondaryMetrics"></div>
+          </div>
+
+          <div class="table-shell">
+            <table class="modern-table">
+              <thead id="tableHead"></thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination-shell">
+            <div class="table-meta" id="paginationMeta">...</div>
+            <div class="pagination-list" id="paginationList"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h5 class="modal-title" id="detailModalLabel">Record details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="detailModalBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="entityModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h5 class="modal-title" id="entityModalLabel">Update record</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form id="entityForm" class="modal-form-shell">
+            <div class="modal-body" id="entityFormBody"></div>
+          </form>
+          <div class="modal-footer">
+            <button class="btn btn-hm-ghost" type="button" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-hm-primary" id="entityModalSubmit" type="submit" form="entityForm">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="doctorExportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h5 class="modal-title">Export doctor schedule</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form id="doctorExportForm" class="modal-form-shell">
+            <div class="modal-body">
+              <p class="hint-copy mb-3">Choose the date range to export. The file will be generated from the backend schedule report.</p>
+              <div class="modal-form-grid two-col">
+                <div>
+                  <label class="form-label" for="doctorExportStartDate">From date</label>
+                  <input class="form-control" id="doctorExportStartDate" type="date" name="startDate" required>
+                </div>
+                <div>
+                  <label class="form-label" for="doctorExportEndDate">To date</label>
+                  <input class="form-control" id="doctorExportEndDate" type="date" name="endDate">
+                  <span class="field-note">Leave blank to export from the chosen start date onward.</span>
+                </div>
+              </div>
+            </div>
+          </form>
+          <div class="modal-footer">
+            <button class="btn btn-hm-ghost" type="button" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-hm-primary" type="submit" form="doctorExportForm">Download schedule</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="appointmentExportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h5 class="modal-title">Export appointment form</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form id="appointmentExportForm" class="modal-form-shell">
+            <div class="modal-body">
+              <p class="hint-copy mb-3">Choose the output language for the generated PDF.</p>
+              <div>
+                <label class="form-label" for="appointmentExportLanguage">Document language</label>
+                <select class="form-select" id="appointmentExportLanguage" name="language" required>
+                  <option value="en">English</option>
+                  <option value="vie">Tiếng Việt</option>
+                </select>
+              </div>
+            </div>
+          </form>
+          <div class="modal-footer">
+            <button class="btn btn-hm-ghost" type="button" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-hm-primary" type="submit" form="appointmentExportForm">Download PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script type="module" src="assets/js/management.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>Medical Chatbot - Health Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/fonts/fontawesome-all.min.css">
+  <link rel="stylesheet" href="assets/css/management.css">
+</head>
+
+<body class="management-page">
+  <div class="management-shell">
+    <aside class="management-sidebar" id="chatbotSidebar"></aside>
+
+    <main class="management-main doctor-main chatbot-main">
+      <div class="alert-stack" id="alertStack"></div>
+
+      <section class="chatbot-shell">
+        <header class="chatbot-page-header">
+          <div>
+            <span class="section-eyebrow">AI Assistant</span>
+            <h1 class="page-title mb-1">Medical Chatbot</h1>
+            <p class="page-copy mb-0">A focused health support workspace for quick questions, symptom guidance, and medication-related follow-up.</p>
+          </div>
+          <div class="chatbot-page-header-actions">
+            <div class="chatbot-page-status" id="chatbotPageStatus" data-online="unknown">Checking local AI service</div>
+            <button class="btn btn-hm-ghost btn-sm" id="chatbotHealthBtn" type="button">
+              <i class="fas fa-heart-pulse"></i><span>Check status</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="chatbot-conversation-card">
+          <div class="chatbot-page-intro">
+            <div class="chatbot-page-avatar"><i class="fas fa-comment-medical"></i></div>
+            <div>
+              <strong>HealthBot</strong>
+              <p class="mb-0">This assistant is advisory only. Ask clear, health-related questions and it will respond using the local medical chat bot service.</p>
+            </div>
+          </div>
+
+          <div class="chatbot-page-suggestions" id="chatbotPageSuggestions"></div>
+          <div class="chatbot-page-messages" id="chatbotPageMessages"></div>
+
+          <form class="chatbot-page-form" id="chatbotPageForm">
+            <div class="chatbot-page-composer">
+              <textarea class="chatbot-page-input" id="chatbotPageInput" rows="3" placeholder="Message Medical Chatbot"></textarea>
+              <div class="chatbot-page-actions">
+                <span class="chatbot-page-hint">Shift+Enter for a new line</span>
+                <button class="btn btn-hm-primary btn-sm chatbot-page-send-btn" id="chatbotPageSend" type="submit" aria-label="Send message">
+                  <i class="fas fa-arrow-up"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+  <script type="module" src="assets/js/chatbot-page.js"></script>
+</body>
+
+</html>

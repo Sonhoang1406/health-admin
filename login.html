@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>Admin Login - Health Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/fonts/fontawesome-all.min.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-showcase">
+      <div class="brand-row">
+        <div class="brand-mark">
+          <i class="fas fa-heartbeat"></i>
+        </div>
+        <div>
+          <div class="brand-title">HealthHub Admin</div>
+          <div class="brand-subtitle">Care operations control center</div>
+        </div>
+      </div>
+
+      <span class="eyebrow">Centralized operations</span>
+      <h1 class="showcase-title">A clear entry point for healthcare operations teams</h1>
+      <p class="showcase-copy">
+        Sign in to manage doctors, patients, appointments, articles, and medications from one focused interface.
+      </p>
+
+      <div class="showcase-grid">
+        <article class="showcase-card">
+          <strong>Faster coordination</strong>
+          <p>See the areas that need action in a clear, compact layout.</p>
+        </article>
+        <article class="showcase-card">
+          <strong>Clear data</strong>
+          <p>Tables and filters are organized for fast, low-friction work.</p>
+        </article>
+        <article class="showcase-card">
+          <strong>Practical workflow</strong>
+          <p>Search, updates, and follow-up stay in one coherent flow.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <span class="eyebrow">Sign in</span>
+          <h2>Access the admin workspace</h2>
+          <p>Only accounts with admin or doctor access can continue.</p>
+        </div>
+
+        <form class="auth-form user">
+          <label class="field-label" for="exampleInputEmail">Account email</label>
+          <div class="field-shell">
+            <i class="fas fa-envelope"></i>
+            <input class="form-control" type="email" id="exampleInputEmail" placeholder="admin@healthhub.vn" name="email">
+          </div>
+
+          <label class="field-label" for="exampleInputPassword">Password</label>
+          <div class="field-shell">
+            <i class="fas fa-lock"></i>
+            <input class="form-control" type="password" id="exampleInputPassword" placeholder="Enter your password" name="password">
+          </div>
+
+          <div class="form-check remember-row">
+            <input class="form-check-input" type="checkbox" id="formCheck-1">
+            <label class="form-check-label" for="formCheck-1">Remember this session on this device</label>
+          </div>
+
+          <button class="btn btn-auth-primary w-100" id="loginButton" type="submit">
+            <i class="fas fa-arrow-right-to-bracket me-2"></i>Enter the admin workspace
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+  <script type="module" src="assets/js/login.js"></script>
+</body>
+
+</html>

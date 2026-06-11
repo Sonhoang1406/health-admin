@@ -1,0 +1,229 @@
+:root {
+  --auth-bg: #f3f9f8;
+  --auth-text: #17303b;
+  --auth-soft: #59717d;
+  --auth-primary: #157a8c;
+  --auth-primary-strong: #0d5c69;
+  --auth-accent: #1fbba6;
+  --auth-border: rgba(20, 65, 77, 0.12);
+  --auth-shadow: 0 24px 70px rgba(14, 58, 67, 0.14);
+}
+
+html {
+  min-height: 100%;
+}
+
+body.auth-page {
+  min-height: 100dvh;
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--auth-text);
+  background:
+    radial-gradient(circle at top left, rgba(31, 187, 166, 0.18), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(21, 122, 140, 0.18), transparent 24%),
+    linear-gradient(180deg, #fbfefd 0%, var(--auth-bg) 100%);
+}
+
+.auth-shell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(420px, 0.9fr);
+}
+
+.auth-showcase,
+.auth-panel {
+  padding: 40px;
+}
+
+.auth-showcase {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #0f4956;
+  background: linear-gradient(135deg, #83f4db 0%, #d4fff5 100%);
+  box-shadow: 0 20px 44px rgba(10, 29, 35, 0.18);
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.brand-subtitle,
+.showcase-copy,
+.showcase-card p,
+.auth-card-head p,
+.remember-row label {
+  color: var(--auth-soft);
+}
+
+.eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--auth-primary-strong);
+  background: rgba(21, 122, 140, 0.08);
+  border: 1px solid rgba(21, 122, 140, 0.12);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.showcase-title {
+  font-size: clamp(2.5rem, 5vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  margin: 0;
+  max-width: 11ch;
+}
+
+.showcase-copy {
+  max-width: 56ch;
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.showcase-card,
+.auth-card {
+  border: 1px solid var(--auth-border);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--auth-shadow);
+}
+
+.showcase-card {
+  padding: 18px;
+}
+
+.showcase-card strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.showcase-card p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  width: min(100%, 470px);
+  padding: 30px;
+}
+
+.auth-card-head h2 {
+  margin: 12px 0 8px;
+  font-size: 2rem;
+  letter-spacing: -0.04em;
+}
+
+.auth-card-head p {
+  margin: 0 0 24px;
+}
+
+.auth-form {
+  display: grid;
+  gap: 14px;
+}
+
+.field-label {
+  font-weight: 700;
+}
+
+.field-shell {
+  position: relative;
+}
+
+.field-shell i {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--auth-soft);
+}
+
+.field-shell .form-control {
+  min-height: 54px;
+  padding-left: 46px;
+  border-radius: 18px;
+  border-color: var(--auth-border);
+  box-shadow: none;
+}
+
+.remember-row {
+  margin: 2px 0 8px;
+}
+
+.btn-auth-primary {
+  min-height: 54px;
+  border: 0;
+  border-radius: 18px;
+  color: #fff;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--auth-primary) 0%, var(--auth-accent) 100%);
+  box-shadow: 0 18px 40px rgba(21, 122, 140, 0.24);
+}
+
+.btn-auth-primary:hover {
+  color: #fff;
+  background: linear-gradient(135deg, var(--auth-primary-strong) 0%, #159d8a 100%);
+}
+
+@media (max-width: 1100px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-showcase {
+    padding-bottom: 8px;
+  }
+
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .auth-showcase,
+  .auth-panel {
+    padding: 20px;
+  }
+
+  .auth-card {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .showcase-title {
+    font-size: 2.5rem;
+  }
+}

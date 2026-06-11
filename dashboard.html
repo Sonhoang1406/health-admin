@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>Dashboard - Health Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/fonts/fontawesome-all.min.css">
+  <link rel="stylesheet" href="assets/css/management.css">
+</head>
+
+<body class="management-page">
+  <div class="management-shell">
+    <aside class="management-sidebar">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-mark">
+          <i class="fas fa-heartbeat"></i>
+        </div>
+        <div>
+          <div class="brand-title">HealthHub Admin</div>
+          <div class="brand-subtitle">Care operations control center</div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <span class="sidebar-caption">Overview</span>
+        <a class="sidebar-link active" href="dashboard.html">
+          <span><i class="fas fa-chart-line"></i>Dashboard</span>
+        </a>
+      </div>
+
+      <div class="sidebar-block">
+        <span class="sidebar-caption">Detail screens</span>
+        <a class="sidebar-link" href="doctors.html">
+          <span><i class="fas fa-user-md"></i>Doctors</span>
+        </a>
+        <a class="sidebar-link" href="patients.html">
+          <span><i class="fas fa-user-injured"></i>Patients</span>
+        </a>
+        <a class="sidebar-link" href="appointment.html">
+          <span><i class="fas fa-calendar-check"></i>Appointments</span>
+        </a>
+        <a class="sidebar-link" href="articles.html">
+          <span><i class="fas fa-newspaper"></i>Articles</span>
+        </a>
+      </div>
+
+      <div class="sidebar-block">
+        <span class="sidebar-caption">Other</span>
+        <a class="sidebar-link" href="login.html" data-logout>
+          <span><i class="fas fa-sign-out-alt"></i>Log out</span>
+        </a>
+      </div>
+
+      <div class="sidebar-summary">
+        <strong>Whole system</strong>
+        <div class="helper-text" id="dashboardStatus">Loading overview data.</div>
+        <div class="sidebar-mini-metrics">
+          <div>
+            <span class="sidebar-mini-label">Last updated</span>
+            <span class="sidebar-mini-value" id="dashboardSyncTime">--:--</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="management-main dashboard-main">
+      <section class="top-strip">
+        <div>
+          <span class="section-eyebrow">Dashboard</span>
+          <h1 class="page-title mb-1">Operations overview</h1>
+          <p class="page-copy mb-0">One screen to monitor the full system.</p>
+        </div>
+        <div class="top-strip-meta">
+          <div class="meta-card">
+            <span class="meta-label">Status</span>
+            <strong id="dashboardSystemStatus">Ready</strong>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Updated</span>
+            <strong id="dashboardSyncLabel">Not yet</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero-panel">
+        <div class="hero-layout dashboard-hero-layout">
+          <div class="hero-copy-wrap">
+            <span class="focus-badge">Dashboard</span>
+            <h2 class="hero-title dashboard-hero-title">System overview</h2>
+          </div>
+          <div class="hero-aside">
+            <div class="hero-aside-card accent">
+            <span class="meta-label">Navigation</span>
+            <strong id="dashboardHintTitle">Choose an area to manage</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-section">
+        <div class="metric-grid" id="summaryGrid"></div>
+      </section>
+
+      <section class="dashboard-section">
+        <div class="dashboard-module-grid" id="moduleGrid">
+          <a class="dashboard-module-card" href="doctors.html">
+            <span class="dashboard-module-icon"><i class="fas fa-user-md"></i></span>
+            <strong>Doctors</strong>
+            <p class="mb-0">Manage profiles and specializations.</p>
+          </a>
+          <a class="dashboard-module-card" href="patients.html">
+            <span class="dashboard-module-icon"><i class="fas fa-user-injured"></i></span>
+            <strong>Patients</strong>
+            <p class="mb-0">Manage accounts and contact details.</p>
+          </a>
+          <a class="dashboard-module-card" href="appointment.html">
+            <span class="dashboard-module-icon"><i class="fas fa-calendar-check"></i></span>
+            <strong>Appointments</strong>
+            <p class="mb-0">Coordinate schedules and statuses.</p>
+          </a>
+          <a class="dashboard-module-card" href="articles.html">
+            <span class="dashboard-module-icon"><i class="fas fa-newspaper"></i></span>
+            <strong>Articles</strong>
+            <p class="mb-0">Manage health content.</p>
+          </a>
+          <a class="dashboard-module-card" href="notification.html">
+            <span class="dashboard-module-icon"><i class="fas fa-bell"></i></span>
+            <strong>Notifications</strong>
+            <p class="mb-0">Schedule and track deliveries.</p>
+          </a>
+        </div>
+      </section>
+
+  <div class="alert-stack" id="alertStack"></div>
+    </main>
+  </div>
+
+  <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+  <script type="module" src="assets/js/dashboard-home.js"></script>
+</body>
+
+</html>

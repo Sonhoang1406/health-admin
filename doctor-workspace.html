@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>Doctor Appointments - Health Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/fonts/fontawesome-all.min.css">
+  <link rel="stylesheet" href="assets/css/management.css">
+</head>
+
+<body class="management-page">
+  <div class="management-shell">
+    <aside class="management-sidebar doctor-sidebar">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-mark">
+          <i class="fas fa-stethoscope"></i>
+        </div>
+        <div>
+          <div class="brand-title">HealthHub Doctor</div>
+          <div class="brand-subtitle">Clinical workspace</div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <span class="sidebar-caption">Work</span>
+        <a class="sidebar-link active" href="doctor-workspace.html">
+          <span><i class="fas fa-calendar-check"></i>Appointments</span>
+        </a>
+        <a class="sidebar-link" href="doctor-schedule.html">
+          <span><i class="fas fa-clock"></i>Schedule</span>
+        </a>
+        <a class="sidebar-link" href="doctor-medications.html">
+          <span><i class="fas fa-capsules"></i>Medications</span>
+        </a>
+      </div>
+
+      <div class="sidebar-block">
+        <span class="sidebar-caption">AI</span>
+        <a class="sidebar-link" href="medical-chatbot.html">
+          <span><i class="fas fa-comment-medical"></i>Medical Chatbot</span>
+        </a>
+        <a class="sidebar-link" href="doctor-prescription-ai.html">
+          <span><i class="fas fa-robot"></i>Prescription AI</span>
+        </a>
+        <a class="sidebar-link" href="doctor-xray.html">
+          <span><i class="fas fa-x-ray"></i>X-ray</span>
+        </a>
+      </div>
+
+      <div class="sidebar-block">
+        <span class="sidebar-caption">Other</span>
+        <a class="sidebar-link" href="login.html" data-logout>
+          <span><i class="fas fa-sign-out-alt"></i>Log out</span>
+        </a>
+      </div>
+
+      <div class="sidebar-summary">
+        <strong id="doctorSidebarName">Doctor</strong>
+        <div class="helper-text" id="doctorSidebarStatus">Loading appointments.</div>
+        <div class="sidebar-mini-metrics">
+          <div>
+            <span class="sidebar-mini-label">Today</span>
+            <span class="sidebar-mini-value" id="doctorTodayCount">0</span>
+          </div>
+          <div>
+            <span class="sidebar-mini-label">Upcoming</span>
+            <span class="sidebar-mini-value" id="doctorUpcomingCount">0</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="management-main doctor-main">
+      <section class="top-strip">
+        <div class="top-strip-copy">
+          <span class="section-eyebrow">Doctor</span>
+          <h1 class="page-title">My appointments</h1>
+          <p class="page-copy mb-0">Track appointment activity in one focused view.</p>
+        </div>
+        <div class="top-strip-meta">
+          <div class="meta-card">
+            <span class="meta-label">Today</span>
+            <strong id="doctorMetaToday">0 appointments</strong>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Next</span>
+            <strong id="doctorMetaNext">None yet</strong>
+          </div>
+        </div>
+      </section>
+
+      <div class="alert-stack" id="alertStack"></div>
+
+      <section class="workspace-shell doctor-single-column">
+        <article class="table-card doctor-table-card">
+          <div class="table-topbar">
+            <div>
+              <h2 class="table-title mb-1">Appointments</h2>
+              <p class="table-meta mb-0" id="doctorTableMeta">Loading data.</p>
+            </div>
+            <div class="table-top-actions">
+              <div class="dropdown">
+                <button class="btn btn-hm-ghost btn-sm dropdown-toggle" id="doctorExportBtn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="fas fa-file-export"></i><span>Export data</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="doctorExportBtn">
+                  <li><button class="dropdown-item" id="doctorExportCsvBtn" type="button">Export CSV</button></li>
+                  <li><button class="dropdown-item" id="doctorExportXlsxBtn" type="button">Export Excel (.xlsx)</button></li>
+                </ul>
+              </div>
+              <button class="btn btn-hm-ghost btn-sm" id="doctorReloadBtn" type="button">
+                <i class="fas fa-rotate-right"></i><span>Refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-toolbar doctor-toolbar">
+            <div class="toolbar-search">
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                <input class="form-control" id="doctorSearch" type="search" placeholder="Search patient, provider, note">
+              </div>
+            </div>
+            <div class="toolbar-filter">
+              <select class="form-select" id="doctorStatusFilter">
+                <option value="ALL">All statuses</option>
+                <option value="SCHEDULED">Scheduled</option>
+                <option value="PENDING">Pending</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="CANCELLED">Cancelled</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-shell">
+            <table class="modern-table">
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Time</th>
+                  <th>Provider</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="doctorAppointmentsBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h5 class="modal-title">Appointment details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="detailModalBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script type="module" src="assets/js/doctor-workspace.js"></script>
+  <script type="module" src="assets/js/chatbot-widget.js"></script>
+</body>
+
+</html>
